@@ -1,0 +1,147 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap");
+@import "tailwindcss";
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   PlantPedia Design System
+   Palette: White / Black / Forest Green / Warm Yellow
+   Theme: Clean, light, botanical retail (Ugaoo-inspired)
+───────────────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  /* Colors */
+  --color-brand-green:        #1B7A43;
+  --color-brand-green-dark:   #0F6B34;
+  --color-brand-yellow:       #F4B400;
+  --color-brand-yellow-dark:  #E8A400;
+  --color-brand-cream:        #FDF3F0;
+  --color-brand-black:        #1A1A1A;
+  --color-brand-gray-100:     #F5F5F5;
+  --color-brand-gray-200:     #E8E8E8;
+  --color-brand-gray-400:     #A0A0A0;
+  --color-brand-gray-600:     #6B6B6B;
+
+  /* Typography */
+  --font-sans:   "Inter", system-ui, sans-serif;
+  --font-serif:  "Merriweather", Georgia, serif;
+
+  /* Shadows */
+  --shadow-card:       0 2px 12px 0 rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 6px 24px 0 rgba(0, 0, 0, 0.12);
+
+  /* Border radii */
+  --radius-card: 14px;
+  --radius-pill: 9999px;
+  --radius-btn:  8px;
+}
+
+/* ─────── Base ─────── */
+:root {
+  --background: #ffffff;
+  --foreground: #1A1A1A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────── Global focus-visible styles (accessibility) ─────── */
+/* Every interactive element gets a visible green ring on keyboard focus */
+*:focus-visible {
+  outline: 2px solid #1B7A43;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ─────── Typography utilities ─────── */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* ─────── Card utilities ─────── */
+.card {
+  background: white;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-brand-gray-200);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ─────── Skeleton shimmer animation ─────── */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-gray-100) 25%,
+    var(--color-brand-gray-200) 50%,
+    var(--color-brand-gray-100) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 8px;
+}
+
+/* ─────── Smooth fade-in for loaded content ─────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* ─────── Chat message bubble animation ─────── */
+@keyframes bubbleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(4px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.bubble-in {
+  animation: bubbleIn 0.25s ease forwards;
+}
+
+/* ─────── Typing indicator bounce ─────── */
+@keyframes plantpedia-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%           { transform: translateY(-4px); }
+}
+
+/* ─────── Scrollbar styling for chat log ─────── */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: var(--color-brand-gray-100);
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-brand-gray-200);
+  border-radius: 2px;
+}
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-green);
+}
